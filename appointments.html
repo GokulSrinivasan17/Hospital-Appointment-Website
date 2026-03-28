@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - HealthHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heartbeat"></i> HealthHub
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li class="nav-item"><a href="appointments.html" class="nav-link active">Book Appointment</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Appointment Booking Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <h1 class="section-title">Book Your Appointment</h1>
+            <p class="section-subtitle">Fill in the details below to schedule your consultation</p>
+
+            <!-- Login Required Message -->
+            <div class="login-required-message" id="loginRequiredMessage" style="display: none;">
+                <div class="login-required-content">
+                    <i class="fas fa-lock"></i>
+                    <h2>Login Required</h2>
+                    <p>You need to login to your account to book an appointment.</p>
+                    <a href="login.html" class="btn btn-primary">Go to Login</a>
+                </div>
+            </div>
+
+            <div class="appointment-container" id="appointmentFormContainer">
+                <form id="appointmentForm" class="appointment-form">
+                    <!-- Patient Name -->
+                    <div class="form-group">
+                        <label for="patientName">Patient Name <span class="required">*</span></label>
+                        <input type="text" id="patientName" name="patientName" placeholder="Enter your full name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+
+                    <!-- Doctor Selection -->
+                    <div class="form-group">
+                        <label for="doctor">Select Doctor <span class="required">*</span></label>
+                        <select id="doctor" name="doctor" required>
+                            <option value="">-- Choose a Doctor --</option>
+                            <option value="Dr. Rajesh Kumar - Cardiology">Dr. Rajesh Kumar - Cardiology</option>
+                            <option value="Dr. Priya Sharma - Neurology">Dr. Priya Sharma - Neurology</option>
+                            <option value="Dr. Arjun Patel - Orthopedics">Dr. Arjun Patel - Orthopedics</option>
+                            <option value="Dr. Neha Singh - Pediatrics">Dr. Neha Singh - Pediatrics</option>
+                            <option value="Dr. Vikram Desai - Cardiology">Dr. Vikram Desai - Cardiology</option>
+                            <option value="Dr. Anjali Gupta - Dermatology">Dr. Anjali Gupta - Dermatology</option>
+                        </select>
+                        <span class="error-message" id="doctorError"></span>
+                    </div>
+
+                    <!-- Appointment Date -->
+                    <div class="form-group">
+                        <label for="appointmentDate">Preferred Date <span class="required">*</span></label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required>
+                        <span class="error-message" id="dateError"></span>
+                    </div>
+
+                    <!-- Appointment Time -->
+                    <div class="form-group">
+                        <label for="appointmentTime">Preferred Time <span class="required">*</span></label>
+                        <select id="appointmentTime" name="appointmentTime" required>
+                            <option value="">-- Select Time --</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="09:30 AM">09:30 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="02:30 PM">02:30 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="03:30 PM">03:30 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="04:30 PM">04:30 PM</option>
+                        </select>
+                        <span class="error-message" id="timeError"></span>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="form-group">
+                        <label for="message">Additional Notes</label>
+                        <textarea id="message" name="message" placeholder="Describe your symptoms or concerns (optional)" rows="4"></textarea>
+                    </div>
+
+                    <!-- Agree to Terms -->
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the terms and conditions <span class="required">*</span></label>
+                        <span class="error-message" id="termsError"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-block">Book Appointment</button>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Appointment Booked Successfully!</h2>
+                    <p>Your appointment has been confirmed. You will receive a confirmation email shortly.</p>
+                    <div class="appointment-details" id="appointmentDetails"></div>
+                    <a href="index.html" class="btn btn-primary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>HealthHub</h4>
+                    <p>Your trusted online healthcare platform for easy doctor appointments</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointments.html">Book Appointment</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@healthhub.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HealthHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - HealthHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heartbeat"></i> HealthHub
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li class="nav-item"><a href="appointments.html" class="nav-link">Book Appointment</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="user-greeting">
+                    <h1>Welcome, <span id="userName">John Doe</span></h1>
+                    <p>Here's your appointment dashboard</p>
+                </div>
+                <div class="dashboard-actions">
+                    <a href="appointments.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Book New Appointment
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-menu">
+                        <div class="sidebar-item active" data-tab="upcoming">
+                            <i class="fas fa-calendar"></i>
+                            <span>Upcoming Appointments</span>
+                        </div>
+                        <div class="sidebar-item" data-tab="past">
+                            <i class="fas fa-history"></i>
+                            <span>Past Appointments</span>
+                        </div>
+                        <div class="sidebar-item" data-tab="profile">
+                            <i class="fas fa-user-circle"></i>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="sidebar-item" data-tab="medical">
+                            <i class="fas fa-file-medical"></i>
+                            <span>Medical Records</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="dashboard-main">
+                    <!-- Upcoming Appointments Tab -->
+                    <div class="tab-content active" id="upcomingTab">
+                        <h2>Upcoming Appointments</h2>
+                        <div id="upcomingAppointments" class="appointments-list">
+                            <!-- Appointments will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Past Appointments Tab -->
+                    <div class="tab-content" id="pastTab">
+                        <h2>Past Appointments</h2>
+                        <div id="pastAppointments" class="appointments-list">
+                            <!-- Past appointments will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Profile Tab -->
+                    <div class="tab-content" id="profileTab">
+                        <h2>My Profile</h2>
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="John Doe" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="john.doe@example.com" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" value="+91 98765 43210" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" value="1990-01-15" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Blood Group</label>
+                                <input type="text" value="O+" readonly>
+                            </div>
+                            <button class="btn btn-secondary">Edit Profile</button>
+                        </div>
+                    </div>
+
+                    <!-- Medical Records Tab -->
+                    <div class="tab-content" id="medicalTab">
+                        <h2>Medical Records</h2>
+                        <div class="medical-records">
+                            <div class="record-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="record-info">
+                                    <h4>General Checkup Report</h4>
+                                    <p>Dated: 15 March 2026</p>
+                                </div>
+                                <a href="#" class="btn-sm btn-outline">Download</a>
+                            </div>
+                            <div class="record-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="record-info">
+                                    <h4>Blood Test Results</h4>
+                                    <p>Dated: 10 March 2026</p>
+                                </div>
+                                <a href="#" class="btn-sm btn-outline">Download</a>
+                            </div>
+                            <div class="record-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="record-info">
+                                    <h4>Prescription</h4>
+                                    <p>Dated: 08 March 2026</p>
+                                </div>
+                                <a href="#" class="btn-sm btn-outline">Download</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>HealthHub</h4>
+                    <p>Your trusted online healthcare platform for easy doctor appointments</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointments.html">Book Appointment</a></li>
+                        <li><a href="login.html">Logout</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@healthhub.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HealthHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
